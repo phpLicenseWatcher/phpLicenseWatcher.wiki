@@ -10,7 +10,9 @@ This page provides some example Apache2 configurations that may assist you with 
 
 ## Public View, Admin changes
 
-`
+Example .htaccess file that allows authenticated users to view license status and usage, but requires a password to make changes. 
+
+```
 AuthType Basic
 AuthName "License Usage"
 AuthBasicProvider file
@@ -29,4 +31,4 @@ AuthUserFile "/etc/httpd/users"
     Require user admin
   </RequireAll>
 </Files>
-`
+```
