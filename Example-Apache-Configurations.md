@@ -10,3 +10,23 @@ This page provides some example Apache2 configurations that may assist you with 
 
 ## Public View, Admin changes
 
+`
+AuthType Basic
+AuthName "License Usage"
+AuthBasicProvider file
+AuthUserFile "/etc/httpd/users"
+
+<Files ~ "(common|index|details|license_alert|monitor_detail|usage|graph_data).php|style.css">
+  <RequireAll>
+    Require all granted
+    Require not env blockAccess
+  </RequireAll>
+</Files>
+
+<Files ~ "(admin*|check_installation|usage).php|features_admin_jquery.js">
+  <RequireAll>
+    Require all granted
+    Require user admin
+  </RequireAll>
+</Files>
+`
