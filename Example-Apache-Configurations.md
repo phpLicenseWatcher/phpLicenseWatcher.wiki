@@ -13,6 +13,32 @@ Example from apache2 config file requiring authentication to access site using p
     Require user admin
 </Directory>
 ```
+
+## Admin only, using OS auth
+This method password protects the whole installation.  Login using a username and password configured to login to the server OS and that is a member of the group specified, in this case the admin group "wheel".
+
+Install the Apache modules needed for this authentication method.
+`apt install libapache2-mod-authz-unixgroup libapache2-mod-authnz-external pwauth`
+
+Update Apache config file
+```
+# Setup external authentication
+<IfModule mod_authnz_external.c>
+    AddExternalAuth pwauth /usr/sbin/pwauth
+    SetExternalAuthMethod pwauth pipe
+</IfModule>
+
+<Directory /var/www/html/licenses/ >
+    # Setup Basic Authentication
+    AuthType Basic
+    AuthBasicProvider external
+    AuthExternal pwauth
+
+    # Only allow members of the "wheel" group
+    Require unix-group wheel
+</Directory>
+```
+
 ## Admin only, using LDAP
 Example from apache2 config file requiring authentication to access site using LDAP from a Windows domain controller.  PHP license watcher is installed in the folder `licenses`.
 ```
