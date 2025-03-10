@@ -1,4 +1,4 @@
-## Installation process
+
 1. Retrieve required packages for your OS/distribution.  Any Linux distribution should work however we develop against Ubuntu.
    * Apache2
    * PHP 8 or higher (7.3 and up probably still work, but are not recommended)
